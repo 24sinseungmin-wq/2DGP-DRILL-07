@@ -26,7 +26,7 @@ class Boy:
 
 class Ball:
     def __init__(self):
-        self.x, self.y, self.vy, self.friction, self.gravity = random.randint(100, 700), 599, random.randint(-5, 5), random.randint(90, 99)*0.01,random.randint(200,500)*0.001
+        self.x, self.y, self.vy, self.friction, self.gravity = random.randint(100, 700), 599, random.randint(-5, 5), random.randint(900, 999)*0.001,random.randint(200,500)*0.001
         if random.randint(-100,100) > 0:
             self.image = load_image('ball21x21.png')
             self.balltype = 0

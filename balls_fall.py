@@ -26,7 +26,7 @@ class Boy:
 
 class Ball:
     def __init__(self):
-        self.x, self.y, self.vy = random.randint(100, 700), 599, 0
+        self.x, self.y, self.vy, self.friction, self.gravity = random.randint(100, 700), 599, random.randint(-5, 5), random.randint(90, 99)*0.01,random.randint(200,500)*0.001
         if random.randint(-100,100) > 0:
             self.image = load_image('ball21x21.png')
             self.balltype = 0
@@ -35,19 +35,19 @@ class Ball:
             self.balltype = 1
     def update(self):
         if self.balltype == 0:
-            if self.y<75:
+            if self.y+self.vy<75:
                 self.y=75
                 self.vy=0
             else:
                 self.y += self.vy
-                self.vy = 0.99 * self.vy - 0.1
+                self.vy = self.friction * self.vy - self.gravity
         elif self.balltype == 1:
-            if self.y<95:
+            if self.y+self.vy<95:
                 self.y=95
                 self.vy=0
             else:
                 self.y += self.vy
-                self.vy = 0.99 * self.vy - 0.1
+                self.vy =  self.friction * self.vy - self.gravity
     def draw(self):
         self.image.draw(self.x-10*(1+self.balltype),self.y-10*(1+self.balltype))
 

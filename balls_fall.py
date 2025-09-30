@@ -1,6 +1,9 @@
 from pico2d import *
 import random
 
+from sdl2.examples.pong import Ball
+
+
 # Game object class here
 class Grass:
     def __init__(self):
@@ -21,6 +24,32 @@ class Boy:
     def draw(self):
         self.image.clip_draw(self.frame*100, 0, 100, 100, self.x, self.y)
 
+class Ball:
+    def __init__(self):
+        self.x, self.y, self.vy = random.randint(100, 700), 599, 0
+        if random.randint(-100,100) > 0:
+            self.image = load_image('ball21x21.png')
+            self.balltype = 0
+        else:
+            self.image = load_image('ball41x41.png')
+            self.balltype = 1
+    def update(self):
+        if self.balltype == 0:
+            if self.y<75:
+                self.y=75
+                self.vy=0
+            else:
+                self.y += self.vy
+                self.vy = 0.99 * self.vy - 0.1
+        elif self.balltype == 1:
+            if self.y<95:
+                self.y=95
+                self.vy=0
+            else:
+                self.y += self.vy
+                self.vy = 0.99 * self.vy - 0.1
+    def draw(self):
+        self.image.draw(self.x-10*(1+self.balltype),self.y-10*(1+self.balltype))
 
 
 def handle_events():
@@ -40,8 +69,10 @@ def reset_world():
 
     grass = Grass()
     team = [Boy() for i in range(10)]
+    balls= [Ball() for i in range(20)]
     world.append(grass)
     world+=team
+    world+=balls
 def update_world():
     for o in world:
         o.update()
